@@ -3,4 +3,105 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>伊甸新生:綠色曙光 8-BIT v2</title>
-</head><body><p>正在準備遊戲內容上傳。</p></body></html>
+<style>
+:root{--ac:#ffcd75;--gr:#38b764;--rd:#b13e53;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#1a1c2c;color:#f4f4f4;font:15px/1.6 "Courier New","Noto Sans TC",monospace;background-image:linear-gradient(#222640 1px,transparent 1px),linear-gradient(90deg,#222640 1px,transparent 1px);background-size:16px 16px}
+canvas{image-rendering:pixelated;display:block}.px{border:4px solid #f4f4f4;box-shadow:4px 4px 0 #000;background:#333c57;padding:12px}
+button{font:inherit;font-weight:bold;color:#000;background:var(--ac);border:4px solid #000;box-shadow:3px 3px 0 #000;padding:6px 12px;cursor:pointer}button:active{transform:translate(3px,3px);box-shadow:none}button:disabled{background:#566c86;color:#94b0c2;cursor:default}
+.wrap{max-width:1040px;margin:0 auto;padding:12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#pips{display:flex;gap:5px}.pip{width:24px;height:14px;background:#566c86;border:3px solid #000}.pip.on{background:var(--ac);animation:bl 1s steps(2) infinite}.pip.ok{background:var(--gr)}
+#time{font-size:26px;color:var(--ac)}#time.low{color:#ff6b6b;animation:bl .5s steps(2) infinite}@keyframes bl{50%{opacity:.35}}@keyframes bob{50%{transform:translateY(-4px)}}.bob{animation:bob 1s steps(2) infinite}
+.grid{display:grid;grid-template-columns:1fr 280px;gap:14px;margin-top:14px}@media(max-width:780px){.grid{grid-template-columns:1fr}}
+#scene{height:70px;position:relative;overflow:hidden;border:4px solid #000;margin-bottom:10px;background:#41a6f6}#scene .r{position:absolute;bottom:0;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,#3b5dc9 0 16px,#41a6f6 16px 32px);animation:flow 1s steps(4) infinite}@keyframes flow{to{background-position:32px 0}}#scene .s{position:absolute;right:18px;top:4px;animation:bob 2s steps(2) infinite}#scene .run{position:absolute;bottom:16px;animation:run 9s linear infinite}@keyframes run{from{left:-60px}to{left:100%}}#scene .lf{position:absolute;animation:fall 5s steps(10) infinite}@keyframes fall{from{top:-14px;left:25%}to{top:70px;left:40%}}
+#dlg{min-height:120px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.bub{display:flex;gap:8px;align-items:flex-start;background:#f4f4f4;color:#000;border:4px solid #000;padding:6px;animation:pop .2s steps(2)}@keyframes pop{from{transform:scale(.9)}}.bub canvas{border:2px solid #000;background:#94b0c2;flex:none}
+#tray{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.card{width:122px;background:#f4f4f4;color:#000;border:4px solid #000;box-shadow:4px 4px 0 #000;padding:6px;text-align:center;cursor:pointer;transition:transform .1s steps(2)}.card:hover{transform:translateY(-3px) rotate(-1deg)}.card.sel{outline:4px solid var(--gr);transform:translateY(-8px)}.card canvas{margin:0 auto 4px;background:#94b0c2;border:2px solid #000}.card b{display:block;font-size:13px}.tag{font-size:11px;color:#fff;display:inline-block;padding:0 6px;margin-bottom:3px}.t-claim{background:#b13e53}.t-ev{background:#3b5dc9}.t-tool{background:#257179}.t-zoom{background:#c58a00}.t-npc{background:#5d275d}.card .z{margin-top:4px;font-size:12px;padding:2px 6px}
+#msg{min-height:28px;font-weight:bold;margin-top:6px}.bad{color:#ff8a8a}.good{color:#a7f070}input{font:inherit;font-size:20px;width:150px;padding:4px 8px;border:4px solid #000;letter-spacing:4px;text-align:center}.hint p,#lg p{margin:4px 0;font-size:13px;border-left:4px solid var(--gr);padding-left:8px;color:#a7f070}#lg p{color:#ffcd75;border-color:var(--ac)}
+#modal,#end{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:16px;z-index:9;overflow:auto}#modal .px,#end .px{max-width:540px;width:100%}pre{white-space:pre-wrap;font:inherit;margin:8px 0}h1{font-size:28px;margin:4px 0;color:var(--ac);text-shadow:3px 3px 0 #000}h2{margin:6px 0;color:var(--ac);font-size:17px}.badge{display:inline-block;background:#257179;border:3px solid #000;padding:2px 8px;margin:3px;cursor:pointer}.flash{animation:fl .4s steps(2) 2}@keyframes fl{50%{background:#38b764}}
+</style></head><body><div class="wrap">
+<div id="intro" class="px"><div class="row" id="cast"></div><h1>伊甸新生:綠色曙光</h1><div>8-BIT 推理解謎 ‧ 難度 ★★★★★(成人級)‧ 限時 10 分鐘 ‧ 6 關</div>
+<h2>▶ 學習目標</h2><div>辨別資訊真偽(媒體識讀)、依標準與單位判讀數據、依守則決策、整合多線索、邏輯演繹與跨關卡資訊整合。</div>
+<h2>▶ 規則</h2><div>① 組合關:選出正確的 N 張卡(張數見提示),按「組合」。<br>② 密碼關:閱讀所有卡片推理出答案。<br>③ 錯誤 −50 分且 −15 秒。<br>④ 右側「提示鷹架」自選三階提示,扣 60/100/160 分。<br>⑤ 右側「線索日誌」會記錄各關結論,最後一關需要用到。<br>⑥ 成績 = 1000 + 剩餘秒數×2 − 失誤 − 提示。<br>⚠ 每關都有干擾資訊,NPC 的話也未必全是重點。</div>
+<p><button id="go">▶ START 開始任務</button></p></div>
+<div id="game" style="display:none"><header class="px"><div>STAGE <span id="sn">1</span>/6 <div id="pips"></div></div><div id="sc">SCORE 1000</div><div id="time">10:00</div></header>
+<div class="grid"><main class="px"><div id="scene"><div class="s" id="sun"></div><div class="lf" id="lf"></div><div class="run" id="run"></div><div class="r"></div></div><h2 id="st"></h2><div id="story"></div><div id="dlg"></div><div id="tray"></div><div class="row" id="act"></div><div id="msg"></div></main>
+<aside class="px"><h2>🧭 提示鷹架(自選)</h2><div style="font-size:12px">不需要就別按!使用會扣分。</div><div id="hb"></div><div id="hs" class="hint"></div><div id="hu" style="font-size:12px"></div><h2>📓 線索日誌</h2><div id="lg"></div></aside></div></div>
+<div id="modal"><div class="px"><div class="row"><div id="mc"></div><h2 id="mt"></h2></div><pre id="mx"></pre><button id="mclose">關閉 ✕</button></div></div>
+<div id="end"><div class="px" id="endbox"></div></div></div>
+<script>
+const P={'.':null,k:'#1a1c2c',w:'#f4f4f4',g:'#38b764',G:'#257179',y:'#ffcd75',o:'#ef7d57',r:'#b13e53',b:'#41a6f6',B:'#3b5dc9',n:'#7f5539',p:'#94b0c2',d:'#566c86'};
+const SP={
+paper:['..kkkkkk..','.kwwwwwwk.','.kwrrrrwk.','.kwwwwwwk.','.kwddddwk.','.kwwwwwwk.','.kwddddwk.','.kwwwwwwk.','.kwdddwwk.','..kkkkkk..'],
+report:['..kkkkkk..','.kwwwwwwk.','.kwbbbbwk.','.kwwwwwwk.','.kwdddgwk.','.kwwwwwwk.','.kwdddgwk.','.kwwwwwwk.','.kwdddgwk.','..kkkkkk..'],
+phone:['..kkkkkk..','.kddddddk.','.kbbbbbbk.','.kbwwwwbk.','.kbbbbbbk.','.kbwwwbbk.','.kbbbbbbk.','.kbwwwwbk.','.kddddddk.','..kkkkkk..'],
+photo:['kkkkkkkkkk','kbbbbbbbbk','kbbyybbbbk','kbbyybbbbk','kbbbbbbbbk','kggggggggk','kggggggggk','kggggggggk','kwwwwwwwwk','kkkkkkkkkk'],
+tank:['..kkkkkk..','.kbbbbbbk.','kbwbbbbbbk','kbbbbbbbbk','kbBBBBBBbk','kbBBBBBBbk','kbBBBBBBbk','kbbbbbbbbk','.kkkkkkkk.','..d....d..'],
+chart:['kkkkkkkkkk','kwwwwwwwwk','kwrwbwgwywk','kwrwbwgwywk','kwrwbwgwywk','kwrwbwgwwwk','kwrwbwwwwwk','kwwwwwwwwk','kdddddddddk','kkkkkkkkkk'],
+dog:['.nn....nn.','nyyn..nyyn','nyyyyyyyyn','.yykyykyy.','.yyyyyyyy.','.yyykkyyy.','.yyyknkyy.','..yyyrryy.','...yyrr...','....yy....'],
+cutter:['.pp....pp.','pwwp..pwwp','.pwwppwwp.','..pwddwp..','...pddp...','...nddn...','..nn..nn..','..nn..nn..','.nnn..nnn.','.nn....nn.'],
+choc:['kkkkkkkkkk','knnknnknnk','knnknnknnk','kkkkkkkkkk','knnknnknnk','knnknnknnk','kkkkkkkkkk','knnknnknnk','knnknnknnk','kkkkkkkkkk'],
+net:['dddddddddd','d.d.d.d.d.','dddddddddd','d.d.d.d.d.','dddddddddd','d.d.d.d.d.','dddddddddd','d.d.d.d.d.','dddddddddd','d.d.d.d.d.'],
+rope:['..nn......','..nnn.....','...nnn....','....nnn...','.....nnn..','......nnn.','.....nnn..','....nnn...','...nnn....','..nn......'],
+med:['..........','..kkkkkk..','.kwwrrwwk.','.kwwrrwwk.','.krrrrrrk.','.krrrrrrk.','.kwwrrwwk.','.kwwrrwwk.','..kkkkkk..','..........'],
+vet:['..kkkkkk..','.kwwwwwwk.','.kwwrrwwk.','.kwrrrrwk.','.kwwrrwwk.','.kwwwwwwk.','.kwddddwk.','.kwwwwwwk.','.kwddddwk.','..kkkkkk..'],
+ac:['..........','kkkkkkkkkk','kwwwwwwwwk','kwwwwwwwwk','kwdddddwwk','kkkkkkkkkk','.b.b.b.b..','..b.b.b.b.','.b.b.b.b..','..........'],
+panel:['kkkkkkkkkk','kddddddddk','kdggdrrdyk','kdggdrrdyk','kddddddddk','kdwdwdwdwk','kdwdwdwdwk','kddddddddk','kddddddddk','kkkkkkkkkk'],
+sun:['...y..y...','.y..yy..y.','..yyyyyy..','y.yyyyyy.y','.yyyyyyyy.','y.yyyyyy.y','..yyyyyy..','.y..yy..y.','...y..y...','..........'],
+leaf:['.......gg.','.....gggg.','...gggggg.','..ggGgggg.','.ggGggggg.','.gGgggg...','.gGggg....','.gG.......','nn........','n.........'],
+clock:['..kkkkkk..','.kwwwwwwk.','kwwwkwwwwk','kwwwkwwwwk','kwwwkkkwwk','kwwwwwwwwk','kwwwwwwwwk','.kwwwwwwk.','..kkkkkk..','..........'],
+core:['..yyyyyy..','.yooooooy.','yooyyyyooy','yoyrrrryoy','yoyrwwryoy','yoyrwwryoy','yoyrrrryoy','yooyyyyooy','.yooooooy.','..yyyyyy..'],
+ellie:['...gggg...','..gggggg..','..yyyyyy..','..ykyyky..','..yyyyyy..','..yyrryy..','.gggggggg.','.gGgggGgg.','..gddddg..','..nn..nn..'],
+dr:['..pppppp..','.pppppppp.','.pyyyyyyp.','.pkkyykkp.','.pyyyyyyp.','..yyrryy..','.wwwwwwww.','.wwbwwbww.','.wwwwwwww.','..dd..dd..'],
+person:['...nnnn...','..nnnnnn..','..yyyyyy..','..ykyyky..','..yyyyyy..','..yyrryy..','.bbbbbbbb.','.bbbbbbbb.','.bbbbbbbb.','..dd..dd..']};
+function spr(n,px,w){const c=document.createElement('canvas');c.width=c.height=10;const x=c.getContext('2d');SP[n].forEach((r,j)=>[...r].forEach((h,i)=>{const k=(w&&w[h])||h;if(P[k]){x.fillStyle=P[k];x.fillRect(i,j,1,1)}}));c.style.width=c.style.height=px+'px';return c}
+const N={ellie:{n:'艾莉',s:'ellie'},dr:{n:'林博士',s:'dr'},gold:{n:'小金',s:'dog'},kai:{n:'小凱',s:'person',w:{b:'o',n:'k'}},zhou:{n:'老周',s:'person',w:{b:'p',n:'d'}},mei:{n:'阿梅',s:'person',w:{b:'r',n:'n'}}};
+const C={
+c1:{n:'謠言傳單',s:'paper',t:'claim',x:'【緊急公告】\n上游診所昨夜偷倒大量過期藥品,河水已被毒化!流浪犬「小金」就是喝了河水才失蹤。\n——匿名居民'},
+c2:{n:'2019 報告',s:'report',t:'ev',x:'2019/07 河川檢驗報告\n地點:下游橋\n藥物殘留:超標 3 倍\n備註:當年診所已完成改善。',bad:'這是 2019 年、下游的舊資料,無法證明「昨夜」上游的情況。'},
+c3:{n:'2026 報告',s:'report',t:'ev',x:'2026/11 河川檢驗報告\n地點:上游診所排放口\n藥物殘留:未檢出\n重金屬:超標(礦區廢水)\n採樣單位:縣環保局'},
+c4:{n:'社群截圖',s:'phone',t:'ev',x:'「我朋友的朋友說親眼看到!轉發 1 萬次!」',bad:'轉發數不是證據,來源無法查證,屬二手傳聞。'},
+c14:{n:'死魚照片',s:'photo',t:'ev',x:'傳單附的「河魚大量死亡」照片。\n無拍攝時間與地點;魚鰭與水波細節疑似 AI 生成。',bad:'無時間、地點、來源的圖片,且疑似 AI 生成,不能當證據。'},
+c15:{n:'排放自檢單',s:'report',t:'ev',x:'診所 2026/11 排放水自主檢驗:合格,無藥物殘留。\n縣環保局複查章:已核可。'},
+c5:{n:'水槽數據表',s:'chart',t:'zoom',x:'水槽 pH  濁度     大腸桿菌\nT1  7.1  2 NTU    0\nT2  9.2  1 NTU    0\nT3  6.8  12 NTU   0\nT4  7.4  3 NTU    5\nT5  8.0  4 NTU    0\nT6  6.6  4.8 NTU  0\nT7  7.0  3500 mNTU 0'},
+c6:{n:'飲用水標準',s:'tank',t:'ev',x:'合格標準(三項皆符合):\npH 6.5 ~ 8.5\n濁度 ≤ 5 NTU(1 NTU = 1000 mNTU)\n大腸桿菌:0\n\n輸入合格水槽編號,由小到大(例:23)。'},
+c7:{n:'受困的小金',s:'dog',t:'claim',x:'小金的後腿被偷獵者的「鋼纜陷阱」夾住,正在流血,但仍有意識。'},
+c8:{n:'急救守則',s:'vet',t:'ev',x:'① 不可餵食人類食物(巧克力對犬隻有毒)\n② 不可用網束縛,會加劇恐慌\n③ 需「切斷」鋼纜,不可拉扯傷口\n④ 脫困後必須止血包紮'},
+c9:{n:'鋼絲剪',s:'cutter',t:'tool',x:'可切斷金屬鋼纜。'},
+c10:{n:'巧克力',s:'choc',t:'tool',x:'一條牛奶巧克力。',bad:'巧克力對狗有毒,違反守則①。'},
+c11:{n:'捕獸網',s:'net',t:'tool',x:'一張尼龍捕獸網。',bad:'網子讓小金更恐慌,違反守則②。'},
+c17:{n:'麻繩',s:'rope',t:'tool',x:'一條粗麻繩。',bad:'用繩子拉扯會加重傷口,違反守則③。'},
+c16:{n:'止血繃帶',s:'med',t:'tool',x:'無菌止血繃帶。'},
+c12:{n:'節能守則',s:'ac',t:'ev',x:'本館空調:冷氣設定 26°C(此為密碼「前兩碼」)。\n走廊另有 28°C 設定,與密碼無關。\n後兩碼:目前唯一運作中的「永續能源」迴路編號。'},
+c13:{n:'電網控制台',s:'panel',t:'zoom',x:'03:紅燈(故障)\n05:綠燈,標示煙囪符號(火力備援)\n07:綠燈,標示 ☀\n11:熄滅'},
+c18:{n:'能源公告',s:'paper',t:'ev',x:'火力備援迴路自 2026/10 起停用封存,僅保留供應急使用。永續迴路:太陽能、風力、地熱。'},
+c20:{n:'1號 小凱',s:'person',w:{b:'o',n:'k'},t:'npc',x:'1 號 小凱(實習生)供詞:\n「是老周關的閥門。」'},
+c21:{n:'2號 老周',s:'person',w:{b:'p',n:'d'},t:'npc',x:'2 號 老周(技師)供詞:\n「是阿梅做的。」'},
+c22:{n:'3號 阿梅',s:'person',w:{b:'r',n:'n'},t:'npc',x:'3 號 阿梅(商人)供詞:\n「不是我。」'},
+c23:{n:'門禁紀錄',s:'clock',t:'ev',x:'阿梅 19:40 離館,之後無進出紀錄。\n老周與小凱當晚皆在館內。'},
+c24:{n:'調查筆記',s:'report',t:'ev',x:'閥門於 22:10 被關閉。\n三人供詞中「僅有一句為真」。\n嫌犯只有一人。\n請輸入嫌犯編號(1/2/3)。'},
+c25:{n:'核心密碼卡',s:'core',t:'ev',x:'核心啟動密碼 = 依序排列:\n〔第2關 合格水槽的「數量」〕\n〔第4關 冷氣設定溫度〕\n〔第5關 嫌犯編號〕\n(請查看線索日誌)'},
+c27:{n:'舊版說明',s:'paper',t:'ev',x:'密碼 = 各關卡編號相加。\n(此說明已作廢)'}};
+const S=[
+{t:'01 謬言與證據',st:'選出 3 張:一則「主張」+ 兩份真正能印證/反駁它的「證據」。',m:'combine',c:['c1','c2','c3','c4','c14','c15'],a:['c1','c3','c15'],w:'dr',ok:['dr','正確。傳單是主張;有時效、地點、來源且經複查的資料才是證據。'],lg:'第1關:污染來自礦區重金屬,診所無辜。',d:[['ellie','林博士!居民都說診所把藥倒進河裡,小金也失蹤了!'],['dr','先別下結論。分辨「主張」與「證據」,三張卡就能還原真相。']],h:['先分辨哪張是主張、哪些是證據。','證據看日期、地點、來源,以及是否經第三方查核。','要選:傳單 + 2026 報告 + 排放自檢單。']},
+{t:'02 淨水檢驗',st:'7 個水槽,三項標準皆符合者才合格。注意單位!',m:'code',c:['c5','c6'],a:'1567',w:'dr',ok:['ellie','T1、T5、T6、T7 合格!居民終於喝到乾淨的水了。'],lg:'第2關:合格水槽 T1、T5、T6、T7(共 4 個)。',d:[['dr','淨水廠的七個水槽,需同時符合 pH、濁度、大腸桿菌三項。'],['ellie','數據表裡有一槽的單位不一樣,小心!']],h:['逐項檢查:pH、濁度、大腸桿菌。','T7 的 3500 mNTU = 3.5 NTU。','T2 pH、T3 濁度、T4 大腸桿菌不合。']},
+{t:'03 救援小金',st:'選出 3 張:受困對象 + 正確工具 + 善後物資。',m:'combine',c:['c7','c8','c9','c10','c11','c16','c17'],a:['c7','c9','c16'],w:'ellie',ok:['gold','汪!汪汪!(舔了舔你的手)'],lg:'第3關:小金已獲救並包紮。',d:[['ellie','小金!牠被鋼纜夾住了,後腿在流血!'],['dr','守則有四條,逐條對照:救援、工具、善後。']],h:['先讀完四條守則,排除違規的物品。','鋼纜要「切斷」,脫困後要「止血」。','答案:受困的小金 + 鋼絲剪 + 止血繃帶。']},
+{t:'04 微電網迴路',st:'密碼 4 碼:冷氣溫度 + 運作中的永續迴路編號。',m:'code',c:['c12','c13','c18'],a:'2607',w:'dr',ok:['dr','07 號迴路是唯一運作中的永續迴路。很好。'],lg:'第4關:冷氣設定 26°C,永續迴路為 07。',d:[['dr','電網只剩一條可用的永續迴路,看公告與面板。'],['ellie','綠燈亮不代表是永續的喔。']],h:['密碼分兩段:溫度 + 迴路。','05 雖亮綠燈,但屬火力備援,已停用。','密碼是 2607。']},
+{t:'05 閥門疑雲',st:'地熱閥門被人關掉。三人供詞「僅一句為真」,找出嫌犯。',m:'code',c:['c20','c21','c22','c23','c24'],a:'1',w:'ellie',ok:['ellie','原來是小凱。……他說他只是想早點下班。'],lg:'第5關:嫌犯為 1 號(小凱)。',d:[['ellie','地熱閥門在 22:10 被關了,嫌犯就在三人之中!'],['kai','不是我!是老周!'],['zhou','我可沒做,是阿梅做的。'],['mei','不是我。']],h:['假設每個人是嫌犯,檢查「僅一句為真」是否成立。','假設 2 號會有兩句為��,所以只剩 1 號或 3 號。','門禁紀錄排除了阿梅。']},
+{t:'06 啟動地熱核心',st:'整合前幾關的結論,算出最終密碼。',m:'code',c:['c25','c27'],a:'4261',w:'dr',ok:['dr','核心啟動了!綠色曙光照亮了伊甸。'],lg:'第6關:核心啟動!',d:[['dr','最後一步。把一路的線索串起來。'],['ellie','線索日誌都記下來了,看右邊!']],h:['注意:舊版說明已作廢。','需要:合格水槽數量、冷氣溫度、嫌犯編號。','4 + 26 + 1 → 4261。']}];
+const $=i=>document.getElementById(i),BG=['#41a6f6','#73eff7','#a7f070','#ffcd75','#5d275d','#1a1c2c'];let si,tm,sc,wr,hu,sel,tid,hl,done,lg,tmo=[];
+['ellie','dr','gold','kai','zhou','mei'].forEach(k=>{const c=spr(N[k].s,56,N[k].w);c.className='bob';c.style.animationDelay=Math.random()+'s';$('cast').appendChild(c)});
+$('sun').appendChild(spr('sun',36));$('lf').appendChild(spr('leaf',20));$('run').appendChild(spr('dog',36));
+$('go').onclick=()=>{$('intro').style.display='none';$('end').style.display='none';$('game').style.display='block';si=0;tm=600;sc=1000;wr=0;hu=0;done=false;lg=[];clearInterval(tid);tid=setInterval(tick,1000);load()};
+function fmt(){return String(Math.floor(tm/60)).padStart(2,'0')+':'+String(tm%60).padStart(2,'0')}function ui(){$('time').textContent=fmt();$('time').className=tm<=60?'low':'';$('sc').textContent='SCORE '+Math.max(0,sc)}function tick(){if(done)return;tm--;if(tm<=0){tm=0;ui();finish(false);return}ui()}
+function say(w,t){const b=$('dlg'),d=document.createElement('div');d.className='bub';const p=spr(N[w].s,48,N[w].w);p.className='bob';const x=document.createElement('div'),nm=document.createElement('b'),sp=document.createElement('span');nm.textContent=N[w].n+':';x.append(nm,sp);d.append(p,x);b.appendChild(d);while(b.children.length>4)b.removeChild(b.firstChild);let i=0;const iv=setInterval(()=>{sp.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(iv)},22)}
+function load(){const s=S[si];sel=[];hl=[0,0,0];tmo.forEach(clearTimeout);tmo=[];$('dlg').textContent='';$('scene').style.background=BG[si];$('sn').textContent=si+1;$('st').textContent=s.t;$('story').textContent=s.st+(s.m=='combine'?'(需選 '+s.a.length+' 張)':'');$('msg').textContent='';const p=$('pips');p.textContent='';S.forEach((_,i)=>{const d=document.createElement('div');d.className='pip'+(i<si?' ok':i==si?' on':'');p.appendChild(d)});s.d.forEach((l,i)=>tmo.push(setTimeout(()=>say(l[0],l[1]),300+i*2400)));const tr=$('tray');tr.textContent='';s.c.forEach(id=>{const k=C[id],d=document.createElement('div');d.className='card';const tg=document.createElement('span');tg.className='tag t-'+k.t;tg.textContent={claim:'主張',ev:'資料',tool:'道具',zoom:'可放大',npc:'供詞'}[k.t];const nm=document.createElement('b');nm.textContent=k.n;const z=document.createElement('button');z.className='z';z.textContent='🔍檢視';z.onclick=e=>{e.stopPropagation();zoom(id)};d.append(tg,spr(k.s,64,k.w),nm,z);d.onclick=()=>pick(id,d);tr.appendChild(d)});const a=$('act');a.textContent='';if(s.m=='combine'){const b=document.createElement('button');b.textContent='⚙ 組合所選卡片';b.onclick=combine;a.appendChild(b)}else{const i=document.createElement('input');i.maxLength=4;i.inputMode='numeric';i.placeholder='密碼';const b=document.createElement('button');b.textContent='🔑 輸入';b.onclick=()=>check(i.value.replace(/\D/g,''));a.append(i,b)}hints();logs();ui()}
+function pick(id,d){const s=S[si];if(s.m!='combine'){zoom(id);return}const i=sel.indexOf(id);if(i>=0){sel.splice(i,1);d.classList.remove('sel')}else if(sel.length<s.a.length){sel.push(id);d.classList.add('sel')}}
+function zoom(id){const k=C[id];$('mc').textContent='';const c=spr(k.s,96,k.w);c.className='bob';$('mc').appendChild(c);$('mt').textContent=k.n;$('mx').textContent=k.x;$('modal').style.display='flex'}$('mclose').onclick=()=>{$('modal').style.display='none'};
+function miss(m,q){wr++;sc-=50;tm=Math.max(1,tm-15);$('msg').className='bad';$('msg').textContent='✘ '+m+'(−50 分,−15 秒)';say(S[si].w,q||'再想想,有哪裡被忽略了?');$('tray').classList.add('flash');setTimeout(()=>{$('tray').classList.remove('flash')},900);ui()}
+function combine(){const a=S[si].a;if(sel.length<a.length){$('msg').className='bad';$('msg').textContent='請先選滿 '+a.length+' 張卡片。';return}if(sel.every(x=>a.includes(x)))win();else{const b=sel.find(x=>C[x].bad);miss(b?C[b].bad:'這個組合無法互相印證。',b?'「'+C[b].n+'」不太對勁吧?':null)}}
+function check(v){if(v===S[si].a)win();else miss('答案錯誤,請重新推理。')}
+function win(){const s=S[si];$('msg').className='good';$('msg').textContent='✔ 通過!';say(s.ok[0],s.ok[1]);lg.push(s.lg);logs();$('tray').querySelectorAll('.card').forEach(c=>c.onclick=null);const a=$('act');a.textContent='';const b=document.createElement('button');b.textContent=si<5?'▶ 下一關':'★ 查看結算';b.onclick=()=>{si++;si<6?load():finish(true)};a.appendChild(b)}
+const CO=[60,100,160],RN=['Ⅰ 方向提示','Ⅱ 關聯提示','Ⅲ 策略拆解'];function hints(){const b=$('hb'),h=$('hs');b.textContent='';h.textContent='';S[si].h.forEach((t,i)=>{const bt=document.createElement('button');bt.style.cssText='display:block;width:100%;margin:6px 0';bt.textContent=RN[i]+'  −'+CO[i];if(hl[i]){bt.disabled=true;const p=document.createElement('p');p.textContent=RN[i]+':'+t;h.appendChild(p)}bt.onclick=()=>{if(hl[i])return;hl[i]=1;hu++;sc-=CO[i];hints();ui()};b.appendChild(bt)});$('hu').textContent='累計使用提示:'+hu+' 次'}
+function logs(){const l=$('lg');l.textContent='';if(!lg.length)l.textContent='(尚無)';lg.forEach(t=>{const p=document.createElement('p');p.textContent=t;l.appendChild(p)})}
+function finish(w){done=true;clearInterval(tid);tmo.forEach(clearTimeout);const bonus=w?tm*2:0,fin=Math.max(0,sc+bonus),r=!w?'D':fin>=1500?'S':fin>=1250?'A':fin>=1000?'B':'C';const bx=$('endbox');bx.textContent='';const rw=document.createElement('div');rw.className='row';const pc=spr(w?'dr':'ellie',64);pc.className='bob';const h=document.createElement('h1');h.textContent=w?'任務完成!評級 '+r:'時間到…任務失敗';rw.append(pc,h);bx.appendChild(rw);const d=document.createElement('div');d.textContent=w?`基礎 ${sc} + 時間獎勵 ${bonus} = ${fin} 分|失誤 ${wr} 次|提示 ${hu} 次|剩餘 ${fmt()}`:`完成 ${si} / 6 關|失誤 ${wr} 次|提示 ${hu} 次`;bx.appendChild(d);if(w){const q=document.createElement('p');q.textContent='林博士:「你守住了證據、水、動物與能源。這就是伊甸新生的起點。」';bx.appendChild(q);const t=document.createElement('h2');t.textContent='🏅 成就(點擊揭曉對應的 SDG,先想想看)';bx.appendChild(t);[['真相守護者','SDG 16 / 媒體識讀'],['淨水工程師','SDG 6 淨水與衛生'],['狗狗救星','SDG 15 陸域生態'],['節能先鋒','SDG 7 永續能源'],['真相偵探','SDG 16 公正與制度(查證與究責)']].forEach(x=>{const s=document.createElement('span');s.className='badge';s.textContent=x[0];s.onclick=()=>{s.textContent=x[0]+' → '+x[1]};bx.appendChild(s)})}const p=document.createElement('p'),b=document.createElement('button');b.textContent='↻ 再玩一次';b.onclick=()=>{$('intro').style.display='block';$('game').style.display='none';$('end').style.display='none'};p.appendChild(b);bx.appendChild(p);$('end').style.display='flex'}
+</script></body></html>
